@@ -1,13 +1,12 @@
 Summary:	Wrapper library for reading or writing gzip/bzip2/lzma/xz files
 Summary(pl.UTF-8):	Biblioteka pośrednia do odczytu i zapisu plików gzip/bzip2/lzma/xz
 Name:		libzio
-Version:	1.09
+Version:	1.12
 Release:	1
 License:	GPL v2+
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/libzio/%{name}-%{version}.tar.bz2
-# Source0-md5:	3fb6f31b7c9868b3741fae6ed9ebf3f0
-Patch0:		%{name}-zstd.patch
+# Source0-md5:	fb97c54ecf7305d49c85b54ffba7bdca
 URL:		https://libzio.sourceforge.net/
 BuildRequires:	bzip2-devel
 BuildRequires:	xz-devel
@@ -51,7 +50,6 @@ Statyczna biblioteka libzio.
 
 %prep
 %setup -q
-%patch -P0 -p1
 
 %build
 %{__make} \
