@@ -9,6 +9,7 @@ Source0:	https://downloads.sourceforge.net/libzio/%{name}-%{version}.tar.bz2
 # Source0-md5:	fb97c54ecf7305d49c85b54ffba7bdca
 URL:		https://libzio.sourceforge.net/
 BuildRequires:	bzip2-devel
+BuildRequires:	gcc >= 6:14.1
 BuildRequires:	xz-devel
 BuildRequires:	zlib-devel
 BuildRequires:	zstd-devel
@@ -28,7 +29,7 @@ zapisu plików gzip/bzip2/lzma/xz.
 Summary:	Header files for libzio library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libzio
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 Header files for libzio library.
@@ -40,7 +41,7 @@ Pliki nagłówkowe biblioteki libzio.
 Summary:	Static libzio library
 Summary(pl.UTF-8):	Statyczna biblioteka libzio
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libzio library.
@@ -52,9 +53,10 @@ Statyczna biblioteka libzio.
 %setup -q
 
 %build
+# ensure C23 for bool support without <stdbool.h>
 %{__make} \
 	CC="%{__cc}" \
-	RPM_OPT_FLAGS="%{rpmcflags}"
+	RPM_OPT_FLAGS="%{rpmcflags} -std=c23"
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -72,12 +74,12 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc README
-%attr(755,root,root) %{_libdir}/libzio.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libzio.so.1
+%{_libdir}/libzio.so.*.*
+%ghost %{_libdir}/libzio.so.1
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libzio.so
+%{_libdir}/libzio.so
 %{_includedir}/zio.h
 %{_mandir}/man3/fzopen.3*
 
